@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سفر به درون زمین | علوم ششم، درس چهارم</title>
+<style>
+:root{--bg:#f3efe6;--ink:#1d2a33;--muted:#5b6770;--card:#fffdf8;--line:#d9d2c3;
+--crust:#8b6b3d;--upper:#c2562b;--lower:#a4332a;--outer:#e0a526;--inner:#6e6e6e;--ok:#2e7d4f;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#161b20;--ink:#ece8de;--muted:#9aa5ad;--card:#1f262c;--line:#334049}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Vazirmatn",sans-serif;background:var(--bg);color:var(--ink);line-height:2}
+header{padding:28px 18px 8px;max-width:760px;margin:auto}
+h1{margin:0;font-size:1.6rem}
+.sub{color:var(--muted);margin:4px 0 0}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;max-width:760px;margin:auto;padding:10px 18px;border-bottom:1px solid var(--line);z-index:5}
+nav button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+main{max-width:760px;margin:auto;padding:18px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.card h2{margin:0 0 4px;font-size:1.1rem}
+.layers{display:flex;flex-direction:column;gap:0;margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.layers button{border:0;color:#fff;padding:12px 14px;text-align:right;font:inherit;cursor:pointer;display:flex;justify-content:space-between}
+.layers button small{opacity:.85}
+#info{min-height:4em}
+.q{margin-bottom:18px}
+.q p{font-weight:bold;margin:0 0 6px}
+.opt{display:block;width:100%;text-align:right;padding:10px 12px;margin:6px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.fb{font-size:.9rem;color:var(--muted);min-height:1.5em}
+.score{font-size:1.2rem;font-weight:bold}
+.primary{padding:10px 18px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--outer);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+<h1>سفر به درون زمین</h1>
+<p class="sub">علوم تجربی ششم ابتدایی، درس چهارم &nbsp;|&nbsp; تهیه‌کننده: نام دانشجو</p>
+</header>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="learn">آموزش</button>
+<button role="tab" aria-selected="false" data-t="quiz">آزمون</button>
+</nav>
+<main>
+<section id="learn" class="on">
+<div class="card"><h2>فکر کنید</h2>
+<p>آیا واقعاً می‌توان به درون زمین سفر کرد؟ دانشمندان چطور از درون زمین اطلاعات به دست می‌آورند؟ جواب: با کمک امواج لرزه‌ای!</p></div>
+
+<div class="card"><h2>امواج لرزه‌ای</h2>
+<p>وقتی سنگ‌های درون زمین ناگهان می‌شکنند، زمین‌لرزه رخ می‌دهد و انرژی آن به‌صورت موج به سطح زمین می‌رسد. به محل آزاد شدن انرژی، <b>کانون زمین‌لرزه</b> می‌گویند.</p>
+<p>این امواج در سنگ‌های سخت و متراکم <b>تندتر</b> و در سنگ‌های نرم و کم‌تراکم <b>کندتر</b> حرکت می‌کنند. دانشمندان از تغییر سرعت موج‌ها، ویژگی لایه‌های زمین را می‌فهمند.</p></div>
+
+<div class="card"><h2>لایه‌های زمین</h2>
+<p>روی هر لایه بزنید تا توضیحش را ببینید. چپ: بر اساس ترکیب شیمیایی، راست: بر اساس حالت ماده.</p>
+<div class="layers" id="layers"></div>
+<div class="card" id="info" aria-live="polite">یک لایه را انتخاب کنید.</div></div>
+
+<div class="card"><h2>دو روش تقسیم‌بندی</h2>
+<p><b>۱) ترکیب شیمیایی:</b> پوسته، گوشته، هسته (بیشتر آهن و نیکل).</p>
+<p><b>۲) حالت ماده:</b> سنگ‌کره، خمیرکره، گوشتهٔ زیرین، هستهٔ خارجی (مذاب)، هستهٔ داخلی (جامد).</p>
+<p>سنگ‌کره (حدود ۱۰۰ کیلومتر) روی خمیرکره حرکت می‌کند. خمیرکره تا عمق حدود ۳۵۰ کیلومتر ادامه دارد و منشأ بیشتر آتشفشان‌ها و زمین‌لرزه‌هاست.</p></div>
+</section>
+
+<section id="quiz">
+<div id="qbox"></div>
+<p class="score" id="score"></p>
+<button class="primary" id="restart" hidden>شروع دوباره</button>
+</section>
+</main>
+
+<script>
+const L=[
+{n:"پوسته / سنگ‌کره",c:"var(--crust)",d:"لایه‌ای که روی آن زندگی می‌کنیم. نفت، گاز، زغال‌سنگ، معادن و آب‌های زیرزمینی در آن‌اند. پوسته و بخش جامد بالای گوشته با هم «سنگ‌کره» (ضخامت حدود ۱۰۰ کیلومتر) را می‌سازند."},
+{n:"خمیرکره",c:"var(--upper)",d:"حالت خمیری دارد، از زیر سنگ‌کره تا عمق حدود ۳۵۰ کیلومتر. منشأ بیشتر آتشفشان‌ها و زمین‌لرزه‌ها است. خمیرکره و بخش جامد بالای گوشته با هم «گوشتهٔ بالایی» نام دارند."},
+{n:"گوشتهٔ زیرین",c:"var(--lower)",d:"حالت جامد دارد و از زیر خمیرکره تا ابتدای هستهٔ خارجی ادامه می‌یابد."},
+{n:"هستهٔ خارجی",c:"var(--outer)",d:"حالت مذاب دارد و از گوشتهٔ زیرین تا هستهٔ داخلی ادامه دارد."},
+{n:"هستهٔ داخلی",c:"var(--inner)",d:"حالت جامد دارد و مرکز زمین را می‌سازد. جنس هسته بیشتر آهن و نیکل است."}];
+const lay=document.getElementById('layers'),info=document.getElementById('info');
+L.forEach(x=>{const b=document.createElement('button');b.style.background=x.c;
+b.innerHTML=`<span>${x.n}</span>`;b.onclick=()=>{info.innerHTML=`<b>${x.n}</b><br>${x.d}`};lay.appendChild(b)});
+
+const Q=[
+["دانشمندان چگونه دربارهٔ درون زمین اطلاعات به دست می‌آورند؟",["با حفاری تا مرکز زمین","با تغییرات سرعت امواج لرزه‌ای","با زیردریایی","با عکس ماهواره‌ای"],1],
+["به محل آزاد شدن انرژی زمین‌لرزه چه می‌گویند؟",["کانون","پوسته","خمیرکره","موج"],0],
+["امواج لرزه‌ای در کدام سنگ‌ها تندتر حرکت می‌کنند؟",["نرم و کم‌تراکم","سخت و متراکم","مذاب","همه یکسان"],1],
+["بر اساس ترکیب شیمیایی، زمین چند لایه است؟",["دو","سه","چهار","پنج"],1],
+["نفت و گاز در کدام لایه‌اند؟",["پوسته","گوشته","هسته","خمیرکره"],0],
+["جنس هستهٔ زمین بیشتر چیست؟",["سیلیس و آلومینیوم","آهن و نیکل","مس و روی","طلا و نقره"],1],
+["سنگ‌کره شامل چیست؟",["پوسته و بخش جامد بالای گوشته","فقط پوسته","هستهٔ خارجی","خمیرکره"],0],
+["منشأ بیشتر آتشفشان‌ها و زمین‌لرزه‌ها کدام بخش است؟",["هستهٔ داخلی","گوشتهٔ زیرین","خمیرکره","پوسته"],2],
+["کدام بخش مذاب است؟",["هستهٔ داخلی","هستهٔ خارجی","سنگ‌کره","گوشتهٔ زیرین"],1],
+["مرکز زمین را کدام بخش می‌سازد؟",["هستهٔ داخلی (جامد)","هستهٔ خارجی","خمیرکره","پوسته"],0]];
+let i=0,s=0;const qb=document.getElementById('qbox'),sc=document.getElementById('score'),rs=document.getElementById('restart');
+function show(){rs.hidden=true;sc.textContent='';
+if(i>=Q.length){qb.innerHTML='';sc.textContent=`امتیاز شما: ${s} از ${Q.length}`;rs.hidden=false;return}
+const [t,o,a]=Q[i];qb.innerHTML=`<div class="q card"><p>سؤال ${i+1} از ${Q.length}: ${t}</p>`+o.map((x,k)=>`<button class="opt" data-k="${k}">${x}</button>`).join('')+`<div class="fb" id="fb"></div></div>`;
+qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+qb.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+qb.querySelectorAll('.opt')[a].classList.add('ok');
+if(k===a){s++;document.getElementById('fb').textContent='آفرین، درست بود!'}else{b.classList.add('bad');document.getElementById('fb').textContent='نادرست بود. گزینهٔ سبز جواب درست است.'}
+setTimeout(()=>{i++;show()},1400)})}
+rs.onclick=()=>{i=0;s=0;show()};show();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id===b.dataset.t))});
+</script>
+</body>
+</html>
